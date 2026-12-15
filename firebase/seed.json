@@ -1,0 +1,12 @@
+{
+  "alert": {
+    "active": 0,
+    "stage": 1,
+    "name": "",
+    "location": "",
+    "time": "",
+    "response1": "none",
+    "response2": "none",
+    "cancel": 0
+  }
+}

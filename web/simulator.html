@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>ESP32 Device Simulator</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./simulator.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Safety Alert Center">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>Safety Alert Center</span>
+        </a>
+        <span id="connection-status" class="connection-status" role="status">
+          Connecting to Firebase
+        </span>
+      </header>
+
+      <section id="setup-notice" class="setup-notice" aria-live="polite" hidden>
+        <h2>Firebase setup needed</h2>
+        <p id="setup-message">
+          Copy <code>firebase-config.example.js</code> to
+          <code>firebase-config.js</code> and add your Firebase web app settings.
+        </p>
+      </section>
+
+      <section class="simulator-content">
+        <p class="eyebrow">TEST WITHOUT HARDWARE</p>
+        <h1>ESP32 device simulator</h1>
+        <p class="simulator-intro">
+          Simulate the ESP32's alert, escalation, and cancellation writes to
+          <code>/alert</code>. No physical button or vibration motor is used.
+        </p>
+
+        <div class="simulator-fields">
+          <label for="simulator-name">
+            Alert name
+            <input id="simulator-name" type="text" value="Simulator user"
+              maxlength="80" autocomplete="off">
+          </label>
+          <label for="simulator-location">
+            Location
+            <input id="simulator-location" type="text" value="27.7172, 85.3240"
+              maxlength="120" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="simulator-actions" aria-label="Simulator actions">
+          <button id="long-press" class="button button-sim-start" type="button" disabled>
+            Long Press
+          </button>
+          <button id="triple-tap" class="button button-sim-escalate" type="button" disabled>
+            Triple Tap
+          </button>
+          <button id="cancel-alert" class="button button-sim-cancel" type="button" disabled>
+            Cancel
+          </button>
+        </div>
+        <p id="action-status" class="action-status" role="status"></p>
+
+        <section class="simulator-status-panel" aria-live="polite">
+          <span class="status-orb" aria-hidden="true"></span>
+          <h2 id="simulator-state">Waiting for Firebase</h2>
+          <p id="simulator-details">
+            Connect the simulator to monitor the current /alert node.
+          </p>
+          <p id="simulator-countdown" class="simulator-countdown"></p>
+        </section>
+
+        <p class="simulator-help">
+          <a href="./index.html">Open the contact, police, and control center panels</a>
+          to see simulated alerts in real time.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <span>ESP32 behavior simulator</span>
+        <span>Uses the project's Firebase configuration</span>
+      </footer>
+    </main>
+  </body>
+</html>
