@@ -314,10 +314,259 @@ p {
   line-height: 1.5;
 }
 
+.auth-card {
+  width: min(100%, 500px);
+  margin: auto;
+  padding: 42px 0;
+}
+
+.auth-card h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.auth-copy {
+  margin-bottom: 24px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.auth-form {
+  display: grid;
+  gap: 15px;
+}
+
+.form-field {
+  display: grid;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 450;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--green);
+  outline: 3px solid rgba(23, 134, 95, 0.16);
+}
+
+.field-optional {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.auth-submit {
+  color: #ffffff;
+  background: var(--green);
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.form-message {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #efc7cb;
+  border-radius: 10px;
+  color: #8b1c28;
+  background: var(--red-light);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.auth-links {
+  margin: 19px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.auth-links a {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
 .role-screen {
   width: min(100%, 720px);
   margin: auto;
   padding: 35px 0 45px;
+}
+
+.placeholder-card {
+  width: min(100%, 620px);
+  margin: auto;
+  padding: 48px 0;
+}
+
+.placeholder-card h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.profile-details {
+  margin: 24px 0;
+}
+
+.profile-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-section h2 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.contact-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.contact-current {
+  min-height: 2.6em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-message {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.page-message.is-error {
+  color: var(--red);
+}
+
+.page-message:not(.is-error),
+.alert-active .page-message:not(.is-error) {
+  color: var(--muted);
+}
+
+.alert-list {
+  display: grid;
+  gap: 16px;
+}
+
+.alert-card {
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-left: 7px solid #d5a12b;
+  border-radius: 20px;
+  color: var(--ink);
+  background: #fffafa;
+  box-shadow: 0 18px 55px rgba(87, 11, 24, 0.2);
+}
+
+.alert-card-stage2 {
+  border-left-color: var(--red);
+}
+
+.alert-active .alert-card .button-reset {
+  border-color: rgba(120, 50, 50, 0.16);
+  color: #7c3439;
+  background: #ffffff;
+}
+
+.alert-card h2 {
+  margin: 0 0 14px;
+  color: #54151e;
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+}
+
+.alert-card-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin: 0;
+}
+
+.alert-card-detail dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.alert-card-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+
+.alert-card-responses,
+.alert-card-countdown,
+.alert-card-status {
+  margin: 14px 0 0;
+  color: #5b3137;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.alert-card-countdown {
+  color: #a71e2b;
+  font-weight: 750;
+}
+
+.alert-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.alert-card-actions .button {
+  min-height: 42px;
+  padding: 9px 13px;
 }
 
 .screen-heading {
@@ -760,6 +1009,10 @@ p {
     font-size: 0.68rem;
   }
 
+  .auth-card {
+    padding-top: 32px;
+  }
+
   .role-picker {
     padding-top: 39px;
   }
@@ -795,6 +1048,14 @@ p {
   .screen-heading {
     align-items: center;
     margin-bottom: 17px;
+  }
+
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .alert-card-details {
+    grid-template-columns: 1fr;
   }
 
   .button-reset {

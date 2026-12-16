@@ -2,13 +2,91 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "alert": {
-      ".read": true,
-      ".write": true
+    "users": {
+      ".read": "auth != null && query.orderByChild === 'email' && query.equalTo != null && query.limitToFirst === 1",
+      ".indexOn": ["email"],
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('contactLinks').child(auth.uid).child($uid).val() === true || root.child('contactLinks').child($uid).child(auth.uid).val() === true)",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['name', 'email', 'phone', 'role'])",
+        "name": {
+          ".validate": "newData.isString()"
+        },
+        "email": {
+          ".validate": "newData.isString()"
+        },
+        "phone": {
+          ".validate": "newData.isString()"
+        },
+        "role": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+          ".validate": "newData.isString() && ((!root.child('users').child($uid).exists() && auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin') && (newData.val() === 'user' || newData.val() === 'contact')) || (root.child('users').child($uid).exists() && (newData.val() === data.val() || root.child('users').child(auth.uid).child('role').val() === 'admin') && (newData.val() === 'user' || newData.val() === 'contact' || newData.val() === 'controlcenter' || newData.val() === 'admin')))"
+        },
+        "deviceId": {
+          ".validate": "newData.isString()"
+        },
+        "contact1Uid": {
+          ".validate": "newData.isString()"
+        },
+        "contact2Uid": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "devices": {
+      "$deviceId": {
+        ".read": "auth != null && (auth.uid === data.child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('contactLinks').child(auth.uid).child(data.child('ownerUid').val()).val() === true)",
+        ".write": "auth != null && (auth.uid === data.child('ownerUid').val() || auth.uid === newData.child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".validate": "newData.hasChildren(['ownerUid', 'status'])",
+        "ownerUid": {
+          ".validate": "newData.isString() && ((!data.exists() && (newData.val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin')) || (data.exists() && (newData.val() === data.val() || root.child('users').child(auth.uid).child('role').val() === 'admin')))"
+        },
+        "status": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "contactLinks": {
+      "$contactUid": {
+        ".read": "auth != null && (auth.uid === $contactUid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        "$userUid": {
+          ".write": "auth != null && (auth.uid === $userUid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+          ".validate": "newData.val() === true && root.child('users').child($contactUid).child('role').val() === 'contact' && root.child('users').child($userUid).child('role').val() === 'user'"
+        }
+      }
+    },
+    "alerts": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      "$deviceId": {
+        ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid || root.child('contactLinks').child(auth.uid).child(root.child('devices').child($deviceId).child('ownerUid').val()).val() === true)",
+        ".write": "auth != null && (root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        "current": {
+          "response1": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'contact' && root.child('users').child(root.child('devices').child($deviceId).child('ownerUid').val()).child('contact1Uid').val() === auth.uid"
+          },
+          "response1At": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'contact' && root.child('users').child(root.child('devices').child($deviceId).child('ownerUid').val()).child('contact1Uid').val() === auth.uid"
+          },
+          "response2": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'contact' && root.child('users').child(root.child('devices').child($deviceId).child('ownerUid').val()).child('contact2Uid').val() === auth.uid"
+          },
+          "response2At": {
+            ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'contact' && root.child('users').child(root.child('devices').child($deviceId).child('ownerUid').val()).child('contact2Uid').val() === auth.uid"
+          }
+        }
+      }
     },
     "history": {
-      ".read": true,
-      ".write": true
+      "$deviceId": {
+        ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid || root.child('contactLinks').child(auth.uid).child(root.child('devices').child($deviceId).child('ownerUid').val()).val() === true)",
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('devices').child($deviceId).child('ownerUid').val() === auth.uid || root.child('contactLinks').child(auth.uid).child(root.child('devices').child($deviceId).child('ownerUid').val()).val() === true)"
+      }
     }
   }
 }

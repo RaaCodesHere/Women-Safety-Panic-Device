@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>User Dashboard | Safety Alert Center</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./user.js"></script>
+  </head>
+  <body data-role-page="user">
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Safety Alert Center home">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>Safety Alert Center</span>
+        </a>
+        <button id="sign-out" class="button button-quiet" type="button">Sign out</button>
+      </header>
+
+      <section class="placeholder-card">
+        <p class="eyebrow">USER DASHBOARD</p>
+        <h1>Welcome, <span id="profile-name">…</span></h1>
+        <dl class="profile-details">
+          <div class="detail-row">
+            <dt>Email</dt>
+            <dd id="profile-email">Loading…</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Phone</dt>
+            <dd id="profile-phone">Loading…</dd>
+          </div>
+        </dl>
+
+        <section class="profile-section" aria-labelledby="device-heading">
+          <h2 id="device-heading">Panic device</h2>
+          <form id="device-form" class="auth-form">
+            <label class="form-field">
+              <span>Device ID</span>
+              <input id="device-id" name="deviceId" type="text"
+                maxlength="64" autocomplete="off" required>
+            </label>
+            <button class="button auth-submit" type="submit">Register device</button>
+          </form>
+          <p id="device-message" class="page-message" role="status"></p>
+        </section>
+
+        <section class="profile-section" aria-labelledby="contacts-heading">
+          <h2 id="contacts-heading">Trusted contacts</h2>
+          <div class="contact-cards">
+            <form id="contact1-form" class="contact-card" data-contact-slot="contact1Uid">
+              <h3>Contact 1</h3>
+              <p id="contact1-current" class="contact-current">No contact linked.</p>
+              <label class="form-field">
+                <span>Contact email</span>
+                <input name="email" type="email" autocomplete="off" required>
+              </label>
+              <div class="contact-actions">
+                <button class="button auth-submit" type="submit">Save contact</button>
+                <button class="button button-quiet" type="button" data-remove-contact="contact1Uid">
+                  Remove
+                </button>
+              </div>
+              <p id="contact1-message" class="page-message" role="status"></p>
+            </form>
+
+            <form id="contact2-form" class="contact-card" data-contact-slot="contact2Uid">
+              <h3>Contact 2</h3>
+              <p id="contact2-current" class="contact-current">No contact linked.</p>
+              <label class="form-field">
+                <span>Contact email</span>
+                <input name="email" type="email" autocomplete="off" required>
+              </label>
+              <div class="contact-actions">
+                <button class="button auth-submit" type="submit">Save contact</button>
+                <button class="button button-quiet" type="button" data-remove-contact="contact2Uid">
+                  Remove
+                </button>
+              </div>
+              <p id="contact2-message" class="page-message" role="status"></p>
+            </form>
+          </div>
+        </section>
+        <p id="page-message" class="page-message" role="status"></p>
+      </section>
+
+      <footer class="footer">
+        <span>Safety Alert Center</span>
+        <span>Your profile and trusted contacts</span>
+      </footer>
+    </main>
+  </body>
+</html>

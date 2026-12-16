@@ -32,11 +32,16 @@
         <p class="eyebrow">TEST WITHOUT HARDWARE</p>
         <h1>ESP32 device simulator</h1>
         <p class="simulator-intro">
-          Simulate the ESP32's alert, escalation, and cancellation writes to
-          <code>/alert</code>. No physical button or vibration motor is used.
+          Simulate alert, escalation, and cancellation writes to your registered
+          device's current alert. No physical button or vibration motor is used.
         </p>
 
         <div class="simulator-fields">
+          <label for="simulator-device-id">
+            Device ID
+            <input id="simulator-device-id" type="text" maxlength="64"
+              autocomplete="off" required>
+          </label>
           <label for="simulator-name">
             Alert name
             <input id="simulator-name" type="text" value="Simulator user"
@@ -66,13 +71,13 @@
           <span class="status-orb" aria-hidden="true"></span>
           <h2 id="simulator-state">Waiting for Firebase</h2>
           <p id="simulator-details">
-            Connect the simulator to monitor the current /alert node.
+            Sign in as a user and register a device to start testing.
           </p>
           <p id="simulator-countdown" class="simulator-countdown"></p>
         </section>
 
         <p class="simulator-help">
-          <a href="./index.html">Open the contact, police, and control center panels</a>
+          <a href="./index.html">Open your assigned dashboard</a>
           to see simulated alerts in real time.
         </p>
       </section>

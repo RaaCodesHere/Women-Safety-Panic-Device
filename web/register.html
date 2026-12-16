@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>Create account | Safety Alert Center</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./auth.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./register.html" aria-label="Safety Alert Center">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>Safety Alert Center</span>
+        </a>
+      </header>
+
+      <section class="auth-card" aria-labelledby="auth-heading">
+        <p class="eyebrow">WOMEN SAFETY PANIC DEVICE</p>
+        <h1 id="auth-heading">Create account</h1>
+        <p class="auth-copy">Your profile will be saved securely with your Firebase account.</p>
+        <form id="register-form" class="auth-form">
+          <label class="form-field">
+            <span>Name</span>
+            <input name="name" type="text" autocomplete="name" maxlength="100" required>
+          </label>
+          <label class="form-field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="form-field">
+            <span>Phone</span>
+            <input name="phone" type="tel" autocomplete="tel" maxlength="30">
+          </label>
+          <label class="form-field">
+            <span>Role</span>
+            <select name="role" required>
+              <option value="user">User</option>
+              <option value="contact">Contact</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <p id="form-message" class="form-message" role="alert" hidden></p>
+          <button class="button auth-submit" type="submit">Create account</button>
+        </form>
+        <p class="auth-links">Already registered? <a href="./login.html">Sign in</a></p>
+      </section>
+
+      <footer class="footer">
+        <span>Realtime alert monitor</span>
+        <span>Stay connected. Respond promptly.</span>
+      </footer>
+    </main>
+  </body>
+</html>

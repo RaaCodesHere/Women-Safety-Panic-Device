@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>Sign in | Safety Alert Center</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./auth.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./login.html" aria-label="Safety Alert Center">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>Safety Alert Center</span>
+        </a>
+      </header>
+
+      <section class="auth-card" aria-labelledby="auth-heading">
+        <p class="eyebrow">WOMEN SAFETY PANIC DEVICE</p>
+        <h1 id="auth-heading">Sign in</h1>
+        <p class="auth-copy">Sign in to open the panel assigned to your account.</p>
+        <form id="login-form" class="auth-form">
+          <label class="form-field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="form-field">
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p id="form-message" class="form-message" role="alert" hidden></p>
+          <button class="button auth-submit" type="submit">Sign in</button>
+        </form>
+        <p class="auth-links">New here? <a href="./register.html">Create an account</a></p>
+      </section>
+
+      <footer class="footer">
+        <span>Realtime alert monitor</span>
+        <span>Stay connected. Respond promptly.</span>
+      </footer>
+    </main>
+  </body>
+</html>

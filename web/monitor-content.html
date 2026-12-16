@@ -1,0 +1,50 @@
+<header class="topbar">
+  <a class="brand" href="./index.html" aria-label="Safety Alert Center home">
+    <span class="brand-mark" aria-hidden="true">+</span>
+    <span>Safety Alert Center</span>
+  </a>
+  <div class="topbar-actions">
+    <span id="connection-status" class="connection-status" role="status">
+      Connecting to Firebase
+    </span>
+    <button id="sign-out" class="button button-quiet" type="button" hidden>
+      Sign out
+    </button>
+  </div>
+</header>
+
+<section id="setup-notice" class="setup-notice" aria-live="polite" hidden>
+  <h2>Firebase setup needed</h2>
+  <p id="setup-message">
+    Copy <code>firebase-config.example.js</code> to
+    <code>firebase-config.js</code> and add your Firebase web app settings.
+  </p>
+</section>
+
+<section id="role-screen" class="role-screen" hidden>
+  <div class="screen-heading">
+    <div>
+      <p class="eyebrow">LIVE MONITOR</p>
+      <h1 id="role-title">Alerts</h1>
+    </div>
+    <button id="enable-sound" class="button button-sound" type="button" hidden>
+      Enable alarm sound
+    </button>
+  </div>
+
+  <section id="waiting-panel" class="waiting-panel">
+    <span class="status-orb" aria-hidden="true"></span>
+    <h2 id="waiting-title">Waiting for alerts</h2>
+    <p id="waiting-copy">This panel is connected and ready.</p>
+  </section>
+  <section id="alert-list" class="alert-list" aria-live="polite"></section>
+  <p id="sound-status" class="sound-status" role="status">
+    Alarm sound is on while an alert needs attention.
+  </p>
+  <p id="screen-message" class="screen-message" role="status"></p>
+</section>
+
+<footer class="footer">
+  <span>Realtime alert monitor</span>
+  <span>Stay connected. Respond promptly.</span>
+</footer>

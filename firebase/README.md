@@ -25,22 +25,19 @@ panels.
    `database.rules.json`.
 3. Select **Publish**.
 
-These are test-mode rules: reads and writes are allowed under `/alert` and
-`/history` without authentication, and denied elsewhere. Anyone who knows the
-database URL can read or change alert and history data, so use them only for
-this school project and do not put sensitive information in the database.
+The rules require authentication. Users can read their own profile and search
+for contacts by email; only admins can change existing roles. Device owners
+manage their devices and alerts, linked contacts can read protected users'
+alerts and write only their assigned response, and the Control Center can read
+all active alerts. Finished alerts are stored by device under `/history`.
+Registration creates only `user` or `contact` roles. Promote trusted accounts
+to `controlcenter` or `admin` manually in the Firebase Console.
 
-## 4. Import the initial alert data
+## 4. Create initial data
 
-1. Open the **Data** tab in **Realtime Database**.
-2. Open the data import menu (the three-dot menu next to the database root)
-   and select **Import JSON**.
-3. Select this project's `seed.json` file and confirm the import.
-4. Verify that the database contains an `alert` node with `active` set to `0`,
-   `stage` set to `1`, and both responses set to `"none"`.
-
-The seed file includes the other fields expected by the project, initialized
-to empty strings or `0`.
+No seed import is required. Register a user and add a device from the user
+dashboard; this creates `/users/{uid}/deviceId` and `/devices/{deviceId}`.
+Adding trusted contacts creates their `/contactLinks` entries.
 
 ## 5. Find the database URL
 
