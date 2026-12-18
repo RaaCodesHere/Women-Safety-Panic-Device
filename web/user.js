@@ -1,5 +1,6 @@
 import {
   getFirebaseServices,
+  firebaseErrorMessage,
   getRequiredProfile,
   readUserProfile,
   redirectToRolePage
@@ -95,7 +96,11 @@ async function saveDevice(event) {
     showMessage(elements.deviceMessage, "Device registered and marked offline.");
   } catch (error) {
     console.error("Could not register the device:", error);
-    showMessage(elements.deviceMessage, error.message || "Could not register the device.", true);
+    showMessage(
+      elements.deviceMessage,
+      firebaseErrorMessage(error, "Could not register the device"),
+      true
+    );
   } finally {
     submitButton.disabled = false;
   }
@@ -159,7 +164,11 @@ async function saveContact(slot, email) {
     showMessage(message, "Trusted contact saved.");
   } catch (error) {
     console.error("Could not save the trusted contact:", error);
-    showMessage(message, error.message || "Could not save the trusted contact.", true);
+    showMessage(
+      message,
+      firebaseErrorMessage(error, "Could not save the trusted contact"),
+      true
+    );
   } finally {
     submitButton.disabled = false;
   }
@@ -187,7 +196,11 @@ async function removeContact(slot) {
     showMessage(message, "Trusted contact removed.");
   } catch (error) {
     console.error("Could not remove the trusted contact:", error);
-    showMessage(message, error.message || "Could not remove the trusted contact.", true);
+    showMessage(
+      message,
+      firebaseErrorMessage(error, "Could not remove the trusted contact"),
+      true
+    );
   }
 }
 
@@ -211,7 +224,11 @@ async function initialize() {
     await showContact("contact2Uid");
   } catch (error) {
     console.error("Could not load the user dashboard:", error);
-    showMessage(elements.pageMessage, "Could not load your profile. Check Firebase setup and rules.", true);
+    showMessage(
+      elements.pageMessage,
+      firebaseErrorMessage(error, "Could not load your profile"),
+      true
+    );
   }
 }
 
@@ -227,7 +244,11 @@ document.querySelectorAll("[data-contact-slot]").forEach((form) => {
     } catch (error) {
       console.error("Could not search for the contact:", error);
       const { message } = contactElements(slot);
-      showMessage(message, error.message || "Could not search for the contact.", true);
+      showMessage(
+        message,
+        firebaseErrorMessage(error, "Could not search for the contact"),
+        true
+      );
     } finally {
       submitButton.disabled = false;
     }

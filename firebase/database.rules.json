@@ -38,7 +38,7 @@
     },
     "devices": {
       "$deviceId": {
-        ".read": "auth != null && (auth.uid === data.child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('contactLinks').child(auth.uid).child(data.child('ownerUid').val()).val() === true)",
+        ".read": "auth != null && (!data.exists() || auth.uid === data.child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'controlcenter' || root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('contactLinks').child(auth.uid).child(data.child('ownerUid').val()).val() === true)",
         ".write": "auth != null && (auth.uid === data.child('ownerUid').val() || auth.uid === newData.child('ownerUid').val() || root.child('users').child(auth.uid).child('role').val() === 'admin')",
         ".validate": "newData.hasChildren(['ownerUid', 'status'])",
         "ownerUid": {

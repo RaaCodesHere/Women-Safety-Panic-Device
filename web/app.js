@@ -1,4 +1,5 @@
 import {
+  firebaseErrorMessage,
   getFirebaseServices,
   getRequiredProfile,
   redirectToRolePage
@@ -345,7 +346,10 @@ async function submitResponse(deviceId, field, value, button) {
     setScreenMessage("Your response was sent.");
   } catch (error) {
     console.error("Could not send the contact response:", error);
-    setScreenMessage("Could not send your response. Check your contact link and try again.", true);
+    setScreenMessage(
+      firebaseErrorMessage(error, "Could not send your response"),
+      true
+    );
     button.disabled = false;
   }
 }
@@ -360,7 +364,7 @@ async function dispatchPolice(deviceId, button) {
     setScreenMessage("Police dispatch recorded.");
   } catch (error) {
     console.error("Could not record police dispatch:", error);
-    setScreenMessage("Could not record dispatch. Check the Firebase connection.", true);
+    setScreenMessage(firebaseErrorMessage(error, "Could not record dispatch"), true);
     button.disabled = false;
   }
 }
@@ -401,7 +405,10 @@ async function archiveFinishedAlert(deviceId, alert) {
     }
   })().catch((error) => {
     console.error("Could not archive finished alert:", error);
-    setScreenMessage("The finished alert could not be saved to device history.", true);
+    setScreenMessage(
+      firebaseErrorMessage(error, "Could not save the finished alert to device history"),
+      true
+    );
     throw error;
   }).finally(() => {
     archivePromises.delete(archiveKey);
@@ -438,7 +445,7 @@ async function resetAlert(deviceId, button) {
     setScreenMessage("Alert reset.");
   } catch (error) {
     console.error("Could not reset the alert:", error);
-    setScreenMessage("Could not reset the alert. Check the Firebase connection.", true);
+    setScreenMessage(firebaseErrorMessage(error, "Could not reset the alert"), true);
     button.disabled = false;
   }
 }
@@ -577,13 +584,19 @@ function listenToContactLinks() {
       } catch (error) {
         console.error("Could not load linked protected users:", error);
         setConnectionStatus("Database connection error", "error");
-        setScreenMessage("Could not load your protected users. Check the database rules.", true);
+        setScreenMessage(
+          firebaseErrorMessage(error, "Could not load your protected users"),
+          true
+        );
       }
     },
     (error) => {
       console.error("Could not read linked protected users:", error);
       setConnectionStatus("Database connection error", "error");
-      setScreenMessage("Could not load your protected users. Check the database rules.", true);
+      setScreenMessage(
+        firebaseErrorMessage(error, "Could not load your protected users"),
+        true
+      );
     }
   );
 }
@@ -618,7 +631,10 @@ function listenToControlCenterAlerts() {
     (error) => {
       console.error("Could not read alerts for the Control Center:", error);
       setConnectionStatus("Database connection error", "error");
-      setScreenMessage("Could not read active alerts. Check the database rules.", true);
+      setScreenMessage(
+        firebaseErrorMessage(error, "Could not read active alerts"),
+        true
+      );
     }
   );
 }
@@ -655,7 +671,7 @@ async function initialize() {
   } catch (error) {
     console.error("The monitor could not be initialized:", error);
     elements.setupMessage.textContent =
-      "Could not load the monitor. Check Firebase configuration, account setup, and database rules.";
+      firebaseErrorMessage(error, "Could not load the monitor");
     elements.setupNotice.hidden = false;
     setConnectionStatus("Monitor setup error", "error");
   }

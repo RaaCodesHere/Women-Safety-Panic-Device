@@ -95,3 +95,18 @@ workflow.
 3. Under **Settings > Pages**, choose **GitHub Actions** as the source.
 4. Push a change under `web/` or run **Deploy web app to GitHub Pages** from
    the **Actions** tab, then open the Pages URL in the deployment summary.
+
+## Troubleshooting device registration and simulator
+
+- If registering a device shows `permission-denied`, publish the current
+  `firebase/database.rules.json` from **Realtime Database > Rules**. The rule
+  for `devices/$deviceId` allows signed-in users to check an unclaimed device
+  ID; claimed device records remain restricted to their owner and trusted
+  roles.
+- Confirm the account is signed in with the `user` role, the project in
+  `firebase-config.js` is the same project where rules were published, and the
+  device ID uses only letters, numbers, hyphens, or underscores.
+- If the simulator cannot connect, confirm the registered device ID appears
+  on the user dashboard and that the current account owns it. Error messages
+  include Firebase's error code and distinguish rule denials, unauthorized
+  domains, and connectivity problems.

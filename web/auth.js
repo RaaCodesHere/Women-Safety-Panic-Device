@@ -9,6 +9,33 @@ const ROLE_PAGES = {
 
 let firebaseServicesPromise;
 
+export function firebaseErrorMessage(error, operation) {
+  const code = typeof error?.code === "string" ? error.code : "";
+  const normalizedCode = code.toLowerCase();
+  const errorMessage = error instanceof Error ? error.message.trim() : "";
+  let explanation = errorMessage || "Check the Firebase connection and try again.";
+
+  if (
+    normalizedCode.includes("permission_denied") ||
+    normalizedCode.includes("permission-denied")
+  ) {
+    explanation =
+      "Firebase denied this request. Confirm you are signed in, the database URL is correct, and the published Realtime Database rules allow this operation.";
+  } else if (normalizedCode.includes("unauthorized-domain")) {
+    explanation =
+      "This website's domain is not authorized. Add it under Firebase Authentication settings.";
+  } else if (
+    normalizedCode.includes("network") ||
+    normalizedCode.includes("unavailable") ||
+    normalizedCode.includes("disconnected") ||
+    normalizedCode.includes("timeout")
+  ) {
+    explanation = "Firebase could not be reached. Check the internet connection and database URL.";
+  }
+
+  return `${operation}: ${explanation}${code ? ` (Firebase code: ${code})` : ""}`;
+}
+
 export async function getFirebaseServices() {
   if (!firebaseServicesPromise) {
     firebaseServicesPromise = (async () => {
@@ -185,7 +212,7 @@ function bindAuthForm() {
             ? "An account already exists for this email."
             : error.code === "auth/weak-password"
               ? "Choose a password with at least 6 characters."
-              : error.message || "Authentication failed. Try again.";
+              : firebaseErrorMessage(error, "Authentication failed");
       showFormMessage(messageElement, message);
     } finally {
       setFormBusy(form, false);
@@ -222,7 +249,7 @@ async function initializeRolePage() {
     console.error("Could not load the account page:", error);
     const message = document.querySelector("#page-message");
     if (message) {
-      message.textContent = "Could not load your account. Check Firebase setup and database rules.";
+      message.textContent = firebaseErrorMessage(error, "Could not load your account");
     }
   }
 }
@@ -242,7 +269,7 @@ async function initializeRoleRouter() {
     console.error("Could not route the signed-in user:", error);
     const message = document.querySelector("#page-message");
     if (message) {
-      message.textContent = "Could not load your account. Check Firebase setup and database rules.";
+      message.textContent = firebaseErrorMessage(error, "Could not load your account");
     }
   }
 }
@@ -263,7 +290,7 @@ async function bindSignOut() {
       console.error("Could not sign out:", error);
       const message = document.querySelector("#screen-message, #page-message");
       if (message) {
-        message.textContent = "Could not sign out. Check the Firebase connection and try again.";
+        message.textContent = firebaseErrorMessage(error, "Could not sign out");
       }
       signOutButton.disabled = false;
     }

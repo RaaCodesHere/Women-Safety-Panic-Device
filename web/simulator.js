@@ -1,4 +1,5 @@
 import {
+  firebaseErrorMessage,
   getFirebaseServices,
   getRequiredProfile,
   redirectToRolePage
@@ -153,7 +154,8 @@ async function escalateAfterTimeout() {
     elements.actionStatus.textContent = "60-second timeout wrote stage: 2.";
   } catch (error) {
     console.error("Simulator could not escalate the alert:", error);
-    elements.actionStatus.textContent = "Could not write Stage 2. Check Firebase access.";
+    elements.actionStatus.textContent =
+      firebaseErrorMessage(error, "Could not write Stage 2");
     escalationInProgress = false;
   }
 }
@@ -230,7 +232,8 @@ async function simulateLongPress() {
     elements.actionStatus.textContent = "Long Press simulated: Stage 1 alert sent.";
   } catch (error) {
     console.error("Simulator could not send the alert:", error);
-    elements.actionStatus.textContent = "Could not send alert. Check Firebase access.";
+    elements.actionStatus.textContent =
+      firebaseErrorMessage(error, "Could not send the alert");
   } finally {
     operationInProgress = false;
     setButtonsDisabled(false);
@@ -261,7 +264,8 @@ async function simulateTripleTap() {
     elements.actionStatus.textContent = "Triple Tap simulated: stage set to 2.";
   } catch (error) {
     console.error("Simulator could not escalate the alert:", error);
-    elements.actionStatus.textContent = "Could not write Stage 2. Check Firebase access.";
+    elements.actionStatus.textContent =
+      firebaseErrorMessage(error, "Could not write Stage 2");
   } finally {
     operationInProgress = false;
     setButtonsDisabled(false);
@@ -292,7 +296,8 @@ async function simulateCancel() {
       "Cancel simulated: cancel is 1 and the alert is inactive.";
   } catch (error) {
     console.error("Simulator could not cancel the alert:", error);
-    elements.actionStatus.textContent = "Could not cancel alert. Check Firebase access.";
+    elements.actionStatus.textContent =
+      firebaseErrorMessage(error, "Could not cancel the alert");
   } finally {
     operationInProgress = false;
     setButtonsDisabled(false);
@@ -318,9 +323,9 @@ async function initializeFirebase() {
   } catch (error) {
     console.error("Simulator Firebase setup failed:", error);
     elements.setupMessage.textContent =
-      "Copy firebase-config.example.js to firebase-config.js, fill in your Firebase web app settings, then reload this page.";
+      firebaseErrorMessage(error, "Could not initialize the simulator");
     elements.setupNotice.hidden = false;
-    setConnectionStatus("Firebase setup needed", "error");
+    setConnectionStatus("Simulator setup failed", "error");
   }
 }
 
@@ -370,7 +375,7 @@ async function connectDevice() {
         console.error("Simulator listener failed:", error);
         setConnectionStatus("Database connection error", "error");
         elements.actionStatus.textContent =
-          "Could not listen to this device alert. Check the database URL and rules.";
+          firebaseErrorMessage(error, "Could not listen to this device alert");
       }
     );
     setButtonsDisabled(false);
@@ -378,7 +383,8 @@ async function connectDevice() {
     connectedDeviceId = "";
     console.error("Simulator could not connect to the device:", error);
     setConnectionStatus("Database connection error", "error");
-    elements.actionStatus.textContent = "Could not connect to this device. Check Firebase rules.";
+    elements.actionStatus.textContent =
+      firebaseErrorMessage(error, "Could not connect to this device");
   }
 }
 
